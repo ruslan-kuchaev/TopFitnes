@@ -1,0 +1,63 @@
+@page
+@model TopFitnes.Pages.Admin.Clubs.CreateModel
+@{
+    ViewData["Title"] = "Добавить клуб";
+}
+
+<div class="mb-4">
+    <h1 class="mb-2">Добавить клуб</h1>
+    <p class="text-muted mb-0">Создание нового клуба</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Club.Name" class="form-label"></label>
+                <input asp-for="Club.Name" class="form-control" placeholder="ТопФит Арбатская" />
+                <span asp-validation-for="Club.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Club.Address" class="form-label"></label>
+                <input asp-for="Club.Address" class="form-control" placeholder="ул. Арбат, 15" />
+                <span asp-validation-for="Club.Address" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Club.MetroStation" class="form-label"></label>
+                <input asp-for="Club.MetroStation" class="form-control" placeholder="Арбатская" />
+                <span asp-validation-for="Club.MetroStation" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Club.Phone" class="form-label"></label>
+                <input asp-for="Club.Phone" class="form-control" placeholder="+7 (495) 775-85-86" />
+                <span asp-validation-for="Club.Phone" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Club.Description" class="form-label"></label>
+                <textarea asp-for="Club.Description" class="form-control" rows="3" placeholder="Описание клуба"></textarea>
+                <span asp-validation-for="Club.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Club.ImageUrl" class="form-label"></label>
+                <input asp-for="Club.ImageUrl" class="form-control" placeholder="https://images.unsplash.com/photo-..." />
+                <span asp-validation-for="Club.ImageUrl" class="text-danger"></span>
+                <small class="text-muted">URL изображения для карточки клуба</small>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="Club.IsActive" class="form-check-input" />
+                <label asp-for="Club.IsActive" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Создать</button>
+            <a asp-page="Index" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>

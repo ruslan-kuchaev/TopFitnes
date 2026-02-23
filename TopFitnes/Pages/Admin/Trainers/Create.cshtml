@@ -1,0 +1,59 @@
+@page
+@model TopFitnes.Pages.Admin.Trainers.CreateModel
+@{
+    ViewData["Title"] = "Добавить тренера";
+}
+
+<div class="mb-4">
+    <h1 class="mb-2">Добавить тренера</h1>
+    <p class="text-muted mb-0">Создание нового тренера</p>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label asp-for="Trainer.FullName" class="form-label"></label>
+                        <input asp-for="Trainer.FullName" class="form-control" />
+                        <span asp-validation-for="Trainer.FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Trainer.Specialization" class="form-label"></label>
+                        <input asp-for="Trainer.Specialization" class="form-control" />
+                        <span asp-validation-for="Trainer.Specialization" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Trainer.Bio" class="form-label"></label>
+                        <textarea asp-for="Trainer.Bio" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Trainer.Bio" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Trainer.ClubId" class="form-label"></label>
+                        <select asp-for="Trainer.ClubId" class="form-select" asp-items="Model.Clubs">
+                            <option value="">Не назначен</option>
+                        </select>
+                        <span asp-validation-for="Trainer.ClubId" class="text-danger"></span>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">Фото тренера</label>
+                        <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+                        <small class="text-muted">Загрузите фото (JPG, PNG)</small>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Создать</button>
+            <a asp-page="Index" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>

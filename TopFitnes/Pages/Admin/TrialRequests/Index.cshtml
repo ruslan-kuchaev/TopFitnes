@@ -1,0 +1,90 @@
+@page
+@model TopFitnes.Pages.Admin.TrialRequests.IndexModel
+@{
+    ViewData["Title"] = "Заявки на пробное занятие";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-2">Заявки на пробное занятие</h1>
+        <p class="text-muted mb-0">Просмотр и обработка заявок</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(Model.ShowPending ? "active" : "")" asp-page="/Admin/TrialRequests/Index" asp-route-pending="true">
+            Новые (@Model.PendingCount)
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(!Model.ShowPending ? "active" : "")" asp-page="/Admin/TrialRequests/Index" asp-route-pending="false">
+            Обработанные (@Model.ProcessedCount)
+        </a>
+    </li>
+</ul>
+
+@if (Model.Requests.Any())
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Имя</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Клуб</th>
+                        <th style="width: 150px;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model.Requests)
+                    {
+                        <tr>
+                            <td>@request.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                            <td><strong>@request.Name</strong></td>
+                            <td>@request.Phone</td>
+                            <td>@request.Email</td>
+                            <td>@(request.Club?.Name ?? "Не указан")</td>
+                            <td>
+                                @if (!request.IsProcessed)
+                                {
+                                    <form method="post" asp-page-handler="MarkProcessed" asp-route-id="@request.Id" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success">Обработано</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">✓ Обработано</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        @if (Model.ShowPending)
+        {
+            <p>Нет новых заявок</p>
+        }
+        else
+        {
+            <p>Нет обработанных заявок</p>
+        }
+    </div>
+}

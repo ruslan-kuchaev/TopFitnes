@@ -1,0 +1,54 @@
+@page
+@model TopFitnes.Pages.Account.MyMembershipsModel
+@{
+    ViewData["Title"] = "Мои абонементы";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4">Мои абонементы</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.UserMemberships.Any())
+    {
+        <div class="row">
+            @foreach (var um in Model.UserMemberships)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card @(um.IsActive && um.EndDate > DateTime.UtcNow ? "border-success" : "border-secondary")">
+                        <div class="card-body">
+                            <h4 class="card-title">@um.Membership.Name</h4>
+                            <p class="card-text">
+                                <strong>Цена:</strong> @um.Membership.Price ₽<br/>
+                                <strong>Дата покупки:</strong> @um.PurchaseDate.ToLocalTime().ToString("dd.MM.yyyy")<br/>
+                                <strong>Действует с:</strong> @um.StartDate.ToLocalTime().ToString("dd.MM.yyyy")<br/>
+                                <strong>Действует до:</strong> @um.EndDate.ToLocalTime().ToString("dd.MM.yyyy")<br/>
+                                <strong>Статус:</strong> 
+                                @if (um.IsActive && um.EndDate > DateTime.UtcNow)
+                                {
+                                    <span class="badge bg-success">Активен</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Истек</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            У вас пока нет абонементов. <a asp-page="/Memberships/Index">Выбрать абонемент</a>
+        </div>
+    }
+</div>

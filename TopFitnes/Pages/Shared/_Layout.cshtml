@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - ТопФит</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/TopFitnes.styles.css" asp-append-version="true"/>
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: #0E0E0E; border-bottom: 1px solid #2a2a2a;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-page="/Index" style="font-size: 24px;">ТОПФИТ</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Index">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Clubs/Index">Клубы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Trainers/Index">Тренеры</a>
+                    </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Admin/Index">Админ-панель</a>
+                        </li>
+                    }
+                </ul>
+                <ul class="navbar-nav align-items-center">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Account/MyMemberships">Мои абонементы</a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link">@User.Identity.Name</span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" asp-page="/Account/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Выход</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Account/Login">Вход</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-sm" asp-page="/Account/Register" style="background: linear-gradient(90deg, #D43534 0%, #7725E0 100%); color: white; border-radius: 50px; padding: 8px 24px;">Регистрация</a>
+                        </li>
+                    }
+                    <li class="nav-item ms-3">
+                        <span class="text-white">📞 +7 (495) 775-85-86</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="promo-banner">
+        Успейте купить абонемент по скидке!
+    </div>
+</header>
+
+<main role="main">
+    @RenderBody()
+</main>
+
+<footer class="bg-dark text-white mt-5 py-4" style="background: #0E0E0E !important; border-top: 1px solid #2a2a2a;">
+    <div class="container text-center">
+        <p class="mb-2">&copy; 2024 ТопФит - Фитнес центр. Все права защищены.</p>
+        <p class="mb-0">Телефон: +7 (495) 775-85-86 | Email: info@topfitnes.ru</p>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,44 @@
+@page
+@model TopFitnes.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<div class="mb-4">
+    <h1 class="mb-2">Пользователи</h1>
+    <p class="text-muted mb-0">Просмотр пользователей и их абонементов</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Дата регистрации</th>
+                    <th>Активных абонементов</th>
+                    <th style="width: 150px;">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td><strong>@user.FullName</strong></td>
+                        <td>@user.Email</td>
+                        <td>@user.RegistrationDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                @user.UserMemberships.Count(um => um.IsActive && um.EndDate > DateTime.UtcNow)
+                            </span>
+                        </td>
+                        <td>
+                            <a asp-page="Details" asp-route-id="@user.Id" class="btn btn-sm btn-info">Подробнее</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

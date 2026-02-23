@@ -1,0 +1,260 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "ТопФит - Фитнес центр";
+}
+
+<div class="hero-slider">
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=500&fit=crop" alt="Фитнес зал 1">
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1920&h=500&fit=crop" alt="Фитнес зал 2">
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1920&h=500&fit=crop" alt="Фитнес зал 3">
+        </div>
+    </div>
+    <button class="slider-nav prev" onclick="moveSlide(-1)">‹</button>
+    <button class="slider-nav next" onclick="moveSlide(1)">›</button>
+</div>
+
+<section class="membership-section">
+    <div class="container">
+        <h2>Выбери свой абонемент</h2>
+        
+        <div class="row g-4">
+            @foreach (var membership in Model.Memberships)
+            {
+                var cardClass = membership.Name.ToLower();
+                <div class="col-md-4">
+                    <div class="membership-card @cardClass">
+                        <h3>@membership.Name</h3>
+                        
+                        <div class="price">
+                            @membership.Price ₽ <span>в месяц</span>
+                        </div>
+                        
+                        <ul>
+                            @if (membership.HasGymAccess)
+                            {
+                                <li class="active">безлимитный доступ в клуб</li>
+                            }
+                            else
+                            {
+                                <li class="inactive">безлимитный доступ в клуб</li>
+                            }
+                            
+                            <li class="active">тренажерный зал</li>
+                            
+                            @if (membership.Name == "Light")
+                            {
+                                <li class="active">анализ состава тела InBody</li>
+                                <li class="active">бесплатные тренировки с тренером (Smart Start) 🔥</li>
+                                <li class="active">мобильное приложение</li>
+                                <li class="inactive">доступ во все клубы сети</li>
+                                <li class="inactive">SPA-зона</li>
+                                <li class="inactive">доступ во все клубы сети</li>
+                                <li class="inactive">доступ для друзей</li>
+                                <li class="inactive">семейный доступ</li>
+                            }
+                            
+                            @if (membership.Name == "Infinity")
+                            {
+                                <li class="active">безлимитный доступ во все клубы сети</li>
+                                <li class="active">доступ для друзей</li>
+                                <li class="active">семейный доступ</li>
+                                <li class="active">тренажерный зал</li>
+                                <li class="active">анализ состава тела InBody</li>
+                                <li class="active">бесплатные тренировки с тренером (Smart Start)</li>
+                                <li class="active">мобильное приложение</li>
+                                <li class="active">групповые занятия</li>
+                            }
+                            
+                            @if (membership.Name == "Smart")
+                            {
+                                <li class="active">безлимитный доступ в клуб</li>
+                                <li class="active">тренажерный зал</li>
+                                <li class="active">анализ состава тела InBody</li>
+                                <li class="active">бесплатные тренировки с тренером (Smart Start) 🔥</li>
+                                <li class="active">мобильное приложение</li>
+                                <li class="active">семейный доступ</li>
+                                <li class="inactive">SPA-зона</li>
+                                <li class="inactive">доступ во все клубы сети</li>
+                                <li class="inactive">доступ для друзей</li>
+                            }
+                        </ul>
+                        
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form method="post" asp-page-handler="Purchase" asp-route-id="@membership.Id">
+                                <button type="submit" class="btn-buy">Купить</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-page="/Account/Login" class="btn-buy" style="display: block; text-align: center; text-decoration: none;">Купить</a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="icon">🏋️</div>
+                    <h3>Современное оборудование</h3>
+                    <p>Новейшие тренажеры от ведущих мировых производителей</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="icon">👨‍🏫</div>
+                    <h3>Профессиональные тренеры</h3>
+                    <p>Сертифицированные специалисты с многолетним опытом</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="icon">📱</div>
+                    <h3>Мобильное приложение</h3>
+                    <p>Отслеживайте прогресс и бронируйте занятия онлайн</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="feature-box">
+                    <div class="icon">🏢</div>
+                    <h3>Удобное расположение</h3>
+                    <p>Клубы в разных районах города для вашего комфорта</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="review-section">
+    <div class="container">
+        <h2>Оставьте свой отзыв</h2>
+        <p class="subtitle">Поделитесь впечатлениями о наших клубах</p>
+        
+        <div class="review-form-container">
+            <h3>Ваше мнение важно для нас</h3>
+            
+            <form method="post" asp-page-handler="SubmitReview" class="review-form">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                
+                <div class="mb-4">
+                    <label class="form-label">Оцените нас</label>
+                    <div class="rating-stars">
+                        <input type="radio" name="Rating" id="star5" value="5" checked />
+                        <label for="star5">★</label>
+                        <input type="radio" name="Rating" id="star4" value="4" />
+                        <label for="star4">★</label>
+                        <input type="radio" name="Rating" id="star3" value="3" />
+                        <label for="star3">★</label>
+                        <input type="radio" name="Rating" id="star2" value="2" />
+                        <label for="star2">★</label>
+                        <input type="radio" name="Rating" id="star1" value="1" />
+                        <label for="star1">★</label>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="reviewName" class="form-label">Ваше имя</label>
+                        <input type="text" class="form-control" id="reviewName" name="ReviewName" placeholder="Иван Иванов" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="reviewEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="reviewEmail" name="ReviewEmail" placeholder="ivan@example.com" required />
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="reviewMessage" class="form-label">Ваш отзыв</label>
+                    <textarea class="form-control" id="reviewMessage" name="ReviewMessage" placeholder="Расскажите о своих впечатлениях..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit-review">Отправить отзыв</button>
+            </form>
+        </div>
+        
+        @if (Model.ApprovedReviews.Any())
+        {
+            <div class="reviews-display">
+                <h3 class="text-center text-white mb-4" style="font-size: 32px;">Отзывы наших клиентов</h3>
+                <div class="row">
+                    @foreach (var review in Model.ApprovedReviews)
+                    {
+                        <div class="col-md-6 mb-4">
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <span class="review-name">@review.Name</span>
+                                    <span class="review-rating">@string.Join("", Enumerable.Repeat("★", review.Rating))</span>
+                                </div>
+                                <p class="review-message">@review.Message</p>
+                                <p class="review-date">@review.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div class="toast show" role="alert">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto">✓ Успешно</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                @TempData["SuccessMessage"]
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            
+            const container = document.getElementById('sliderContainer');
+            container.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Auto slide
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+        
+        // Rating stars interaction
+        const stars = document.querySelectorAll('.rating-stars label');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                stars.forEach(s => s.style.color = '#333');
+                let current = this;
+                while (current) {
+                    current.style.color = '#FFD700';
+                    current = current.nextElementSibling;
+                }
+            });
+        });
+    </script>
+}

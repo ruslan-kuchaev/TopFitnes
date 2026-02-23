@@ -1,0 +1,69 @@
+@page
+@model TopFitnes.Pages.Admin.Memberships.CreateModel
+@{
+    ViewData["Title"] = "Добавить абонемент";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4">Добавить абонемент</h1>
+
+    <form method="post">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        
+        <div class="mb-3">
+            <label asp-for="Membership.Name" class="form-label"></label>
+            <input asp-for="Membership.Name" class="form-control" />
+            <span asp-validation-for="Membership.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Membership.Price" class="form-label"></label>
+            <input asp-for="Membership.Price" class="form-control" type="number" step="0.01" />
+            <span asp-validation-for="Membership.Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Membership.DurationDays" class="form-label"></label>
+            <input asp-for="Membership.DurationDays" class="form-control" type="number" />
+            <span asp-validation-for="Membership.DurationDays" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Membership.Description" class="form-label"></label>
+            <textarea asp-for="Membership.Description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.HasGymAccess" class="form-check-input" />
+            <label asp-for="Membership.HasGymAccess" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.HasPoolAccess" class="form-check-input" />
+            <label asp-for="Membership.HasPoolAccess" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.HasGroupClasses" class="form-check-input" />
+            <label asp-for="Membership.HasGroupClasses" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.HasPersonalTrainer" class="form-check-input" />
+            <label asp-for="Membership.HasPersonalTrainer" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.HasAllClubsAccess" class="form-check-input" />
+            <label asp-for="Membership.HasAllClubsAccess" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Membership.IsActive" class="form-check-input" />
+            <label asp-for="Membership.IsActive" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Создать</button>
+        <a asp-page="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>

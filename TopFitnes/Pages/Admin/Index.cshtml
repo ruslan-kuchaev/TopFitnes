@@ -1,0 +1,71 @@
+@page
+@model TopFitnes.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Админ-панель";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4">Панель администратора</h1>
+    
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@Model.TotalUsers</h3>
+                    <p>Пользователей</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@Model.TotalClubs</h3>
+                    <p>Клубов</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@Model.TotalTrainers</h3>
+                    <p>Тренеров</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@Model.ActiveMemberships</h3>
+                    <p>Активных абонементов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="list-group">
+                <a asp-page="/Admin/Clubs/Index" class="list-group-item list-group-item-action">
+                    <h5>Управление клубами</h5>
+                    <p class="mb-0">Добавление, редактирование и удаление клубов</p>
+                </a>
+                <a asp-page="/Admin/Trainers/Index" class="list-group-item list-group-item-action">
+                    <h5>Управление тренерами</h5>
+                    <p class="mb-0">Добавление, редактирование и удаление тренеров</p>
+                </a>
+                <a asp-page="/Admin/Memberships/Index" class="list-group-item list-group-item-action">
+                    <h5>Управление абонементами</h5>
+                    <p class="mb-0">Добавление, редактирование и удаление абонементов</p>
+                </a>
+                <a asp-page="/Admin/Reviews/Index" class="list-group-item list-group-item-action">
+                    <h5>Управление отзывами</h5>
+                    <p class="mb-0">Модерация и публикация отзывов клиентов</p>
+                </a>
+                <a asp-page="/Admin/Users/Index" class="list-group-item list-group-item-action">
+                    <h5>Пользователи</h5>
+                    <p class="mb-0">Просмотр пользователей и их абонементов</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

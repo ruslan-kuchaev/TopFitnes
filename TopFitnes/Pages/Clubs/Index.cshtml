@@ -1,0 +1,152 @@
+@page
+@model TopFitnes.Pages.Clubs.IndexModel
+@{
+    ViewData["Title"] = "Наши клубы";
+}
+
+<div class="clubs-map-section">
+    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8f5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e&amp;source=constructor" 
+            width="100%" 
+            height="500" 
+            frameborder="0"
+            style="border:0;">
+    </iframe>
+    
+    <div class="map-overlay">
+        <h3>Москва</h3>
+        <select class="form-select mb-3" id="clubSelector">
+            <option selected>Выберите клуб</option>
+            @foreach (var club in Model.Clubs)
+            {
+                <option value="@club.Id">Метро @club.MetroStation</option>
+            }
+        </select>
+        <button class="btn-find-club">Выбрать клуб</button>
+    </div>
+</div>
+
+<section class="clubs-slider-section">
+    <div class="container">
+        <h2>Наши клубы</h2>
+        
+        <div class="club-slide-container">
+            <div class="club-cards-wrapper" id="clubCardsWrapper">
+                @foreach (var club in Model.Clubs)
+                {
+                    <div class="club-card-item">
+                        <img src="@(club.ImageUrl ?? "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop")" alt="@club.Name">
+                        <div class="club-card-overlay">
+                            <h3>МЕТРО @club.MetroStation?.ToUpper()</h3>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            @if (Model.Clubs.Count > 3)
+            {
+                <button class="club-slider-nav prev" onclick="moveClubSlide(-1)">‹</button>
+                <button class="club-slider-nav next" onclick="moveClubSlide(1)">›</button>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="club-trial-section">
+    <div class="container">
+        <h2>Испытайте возможности клуба и получите<br>специальные условия на покупку абонемента</h2>
+        
+        <div class="trial-form-container">
+            <form method="post" asp-page-handler="SubmitTrial" class="trial-form">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="clubSelect" class="form-label">Выберите клуб</label>
+                        <select class="form-select" id="clubSelect" name="ClubId" required>
+                            <option value="">выбери клуб</option>
+                            @foreach (var club in Model.Clubs)
+                            {
+                                <option value="@club.Id">Метро @club.MetroStation</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="trialName" class="form-label">Имя</label>
+                        <input type="text" class="form-control" id="trialName" name="TrialName" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="trialPhone" class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" id="trialPhone" name="TrialPhone" placeholder="+7 (___) ___-__-__" required />
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <label for="trialEmail" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="trialEmail" name="TrialEmail" placeholder="qwerty123@mail.ru" required />
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="check1" required>
+                            <label class="form-check-label" for="check1">
+                                Ознакомлен с Политикой, согласен на Обработку персональных данных
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="check2" required>
+                            <label class="form-check-label" for="check2">
+                                Ознакомлен и согласен с Офертой, Правилами клуба и Правилами техники безопасности
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="check3" required>
+                            <label class="form-check-label" for="check3">
+                                Согласен с Политикой конфиденциальности
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit-trial">Записаться</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div class="toast show" role="alert">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto">✓ Успешно</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                @TempData["SuccessMessage"]
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        let currentClubSlide = 0;
+        
+        function moveClubSlide(direction) {
+            const wrapper = document.getElementById('clubCardsWrapper');
+            const cards = wrapper.querySelectorAll('.club-card-item');
+            const totalCards = cards.length;
+            
+            currentClubSlide += direction;
+            if (currentClubSlide < 0) currentClubSlide = totalCards - 3;
+            if (currentClubSlide > totalCards - 3) currentClubSlide = 0;
+            
+            const cardWidth = cards[0].offsetWidth + 30; // card width + gap
+            wrapper.style.transform = `translateX(-${currentClubSlide * cardWidth}px)`;
+            wrapper.style.transition = 'transform 0.5s ease';
+        }
+    </script>
+}

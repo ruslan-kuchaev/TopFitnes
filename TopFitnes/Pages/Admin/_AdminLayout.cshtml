@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Админ-панель ТопФит</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/TopFitnes.styles.css" asp-append-version="true"/>
+    <style>
+        .admin-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            background: #1a1a1a;
+            padding: 30px 0;
+            overflow-y: auto;
+            border-right: 1px solid #2a2a2a;
+        }
+        
+        .admin-sidebar .logo {
+            padding: 0 30px 30px;
+            border-bottom: 1px solid #2a2a2a;
+            margin-bottom: 30px;
+        }
+        
+        .admin-sidebar .logo h2 {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .admin-menu-item {
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .admin-menu-item a {
+            display: block;
+            padding: 20px 30px;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-menu-item a:hover {
+            background: #2a2a2a;
+            color: white;
+        }
+        
+        .admin-menu-item h5 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .admin-menu-item p {
+            margin: 0;
+            font-size: 13px;
+            color: #999;
+        }
+        
+        .admin-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            background: #0E0E0E;
+        }
+        
+        .admin-header {
+            background: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .admin-body {
+            padding: 40px;
+        }
+        
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: #1a1a1a;
+        }
+        
+        .table td, .table th {
+            border: none !important;
+        }
+        
+        .table tbody tr {
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="admin-sidebar">
+    <div class="logo">
+        <h2>ТОПФИТ</h2>
+        <small style="color: #999;">Админ-панель</small>
+    </div>
+    
+    <ul class="admin-menu">
+        <li class="admin-menu-item">
+            <a asp-page="/Admin/Clubs/Index">
+                <h5>Клубы</h5>
+                <p>Управление клубами сети</p>
+            </a>
+        </li>
+        <li class="admin-menu-item">
+            <a asp-page="/Admin/Trainers/Index">
+                <h5>Тренеры</h5>
+                <p>Управление тренерами</p>
+            </a>
+        </li>
+        <li class="admin-menu-item">
+            <a asp-page="/Admin/Memberships/Index">
+                <h5>Абонементы</h5>
+                <p>Управление абонементами</p>
+            </a>
+        </li>
+        <li class="admin-menu-item">
+            <a asp-page="/Admin/TrialRequests/Index">
+                <h5>Заявки на пробное</h5>
+                <p>Просмотр заявок клиентов</p>
+            </a>
+        </li>
+        <li class="admin-menu-item">
+            <a asp-page="/Admin/Users/Index">
+                <h5>Пользователи</h5>
+                <p>Просмотр пользователей</p>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="admin-content">
+    <div class="admin-header">
+        <form method="post" asp-page="/Account/Logout" class="d-inline">
+            <button type="submit" class="btn btn-outline-light">Выйти</button>
+        </form>
+    </div>
+    
+    <div class="admin-body">
+        @RenderBody()
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

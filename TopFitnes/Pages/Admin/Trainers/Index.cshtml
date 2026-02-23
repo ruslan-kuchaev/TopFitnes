@@ -1,0 +1,58 @@
+@page
+@model TopFitnes.Pages.Admin.Trainers.IndexModel
+@{
+    ViewData["Title"] = "Тренеры";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-2">Тренеры</h1>
+        <p class="text-muted mb-0">Управление тренерами</p>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">+ Добавить тренера</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Специализация</th>
+                    <th>Клуб</th>
+                    <th style="width: 200px;">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trainer in Model.Trainers)
+                {
+                    <tr>
+                        <td>
+                            <strong>@trainer.FullName</strong>
+                            @if (!string.IsNullOrEmpty(trainer.ImageUrl))
+                            {
+                                <br><small class="text-success">✓ Фото загружено</small>
+                            }
+                        </td>
+                        <td>@trainer.Specialization</td>
+                        <td>@(trainer.Club?.Name ?? "Не назначен")</td>
+                        <td>
+                            <a asp-page="Edit" asp-route-id="@trainer.Id" class="btn btn-sm btn-warning">Изменить</a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@trainer.Id" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить тренера?')">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
